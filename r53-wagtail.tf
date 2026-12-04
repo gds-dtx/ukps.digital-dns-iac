@@ -1,0 +1,22 @@
+resource "aws_route53_zone" "techx_wagtail" {
+  name = "techx.wagtail.ukps.digital"
+
+  tags = merge(local.default_tags, {
+    "Name" : "techx.wagtail.ukps.digital",
+    "Environment" : "prod"
+  })
+}
+
+resource "aws_route53_record" "techx_wagtail-delegated-zone" {
+  zone_id         = aws_route53_zone.ukpsdigital.zone_id
+  allow_overwrite = true
+  name            = "techx.wagtail"
+  ttl             = local.standard_ttl
+  type            = "NS"
+
+  records = aws_route53_zone.techx_wagtail.name_servers
+}
+
+output "techx_wagtail_zone_id" {
+  value = aws_route53_zone.techx_wagtail.zone_id
+}
