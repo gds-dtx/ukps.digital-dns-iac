@@ -21,8 +21,6 @@ output "techx_wagtail_zone_id" {
   value = aws_route53_zone.techx_wagtail.zone_id
 }
 
-# Delegation for the wagtail staging zone, created in wagtail-instances/staging
-# (aws_route53_zone.wagtail_staging) in gds-digitalbackbone-apps-staging (265613950863).
 resource "aws_route53_record" "staging_wagtail-delegated-zone" {
   zone_id         = aws_route53_zone.ukpsdigital.zone_id
   allow_overwrite = true
